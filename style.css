@@ -1,0 +1,271 @@
+/* --- VARIABLES DE DISEÑO --- */
+:root {
+    --gold: #c5a059;
+    --gold-hover: #e2c07d;
+    --dark-prime: #111111;  /* Negro profundo base */
+    --dark-sec: #1a1a1a;    /* Gris carbón para romper la oscuridad */
+    --black-soft: #161616;  /* Tono intermedio para secciones */
+    --white-soft: #f4f4f4;
+    --font-main: 'Montserrat', sans-serif;
+    --font-title: 'Oswald', sans-serif;
+}
+
+/* --- RESET Y BASES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--dark-prime);
+    color: var(--white-soft);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+/* --- NAVBAR (HEADER SUPERIOR) --- */
+.custom-nav {
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.nav-link {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin: 0 12px;
+    color: #fff !important;
+    text-transform: uppercase;
+}
+
+.btn-book-nav {
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 8px 22px !important;
+    border-radius: 0;
+}
+
+.btn-book-nav:hover {
+    background: var(--gold);
+    color: #000 !important;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), 
+                url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1920');
+    background-size: cover;
+    background-position: center;
+    padding-top: 80px;
+}
+
+.brand-logo-main {
+    width: 260px;
+    margin-bottom: 25px;
+}
+
+.brand-name {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    letter-spacing: 15px;
+    font-weight: 700;
+}
+
+.gold-line-header {
+    width: 100px;
+    height: 2px;
+    background: var(--gold);
+    margin: 15px auto;
+}
+
+.brand-tagline {
+    font-size: 0.9rem;
+    letter-spacing: 8px;
+    color: var(--gold);
+}
+
+.brand-location {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+/* --- BOTÓN PRINCIPAL --- */
+.btn-primary-golden {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1px solid var(--gold);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-title);
+    letter-spacing: 3px;
+    transition: 0.4s;
+}
+
+.btn-primary-golden:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
+}
+
+/* --- SECCIONES Y UTILIDADES --- */
+section { padding: 90px 0; }
+
+.bg-black-soft { background-color: var(--black-soft); }
+
+.section-title {
+    font-family: var(--font-title);
+    letter-spacing: 6px;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+}
+
+.gold-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+}
+
+/* --- EQUIPO ELITE (DARWIN) --- */
+.barber-avatar-premium {
+    position: relative;
+    width: 280px;
+    height: 350px; /* Formato retrato elegante */
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.barber-avatar-premium img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: 0.7s ease;
+}
+
+.barber-avatar-premium:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.letter-spacing-4 { letter-spacing: 4px; }
+.letter-spacing-2 { letter-spacing: 2px; }
+
+/* --- SERVICIOS --- */
+.service-item-lux {
+    background: #1e1e1e;
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 45px 25px;
+    text-align: center;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.service-item-lux:hover {
+    background: #252525;
+    border-color: var(--gold);
+    transform: translateY(-8px);
+}
+
+.price {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.btn-action {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+/* --- GALERÍA --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+    transition: 0.6s;
+}
+
+.gallery-item:hover img {
+    filter: brightness(1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* --- MODAL --- */
+.booking-card { border-radius: 0; border: none; }
+.booking-header { background: #000; padding: 25px; }
+.form-control-lux {
+    border: none; border-bottom: 1px solid #ddd;
+    width: 100%; padding: 12px 0; margin-bottom: 20px;
+    outline: none; background: transparent;
+}
+.label-lux { font-size: 0.7rem; letter-spacing: 2px; color: #888; }
+.btn-confirm-lux {
+    background: #000; color: #fff; border: none;
+    width: 100%; padding: 15px; font-family: var(--font-title);
+    letter-spacing: 3px; transition: 0.3s;
+}
+.btn-confirm-lux:hover { background: var(--gold); color: #000; }
+
+/* --- FOOTER --- */
+.footer-executive {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(197,160,89,0.1);
+}
+
+.border-sides {
+    border-left: 1px solid rgba(197,160,89,0.1);
+    border-right: 1px solid rgba(197,160,89,0.1);
+}
+
+@media (max-width: 768px) {
+    .border-sides { border: none; margin: 20px 0; }
+    .brand-name { font-size: 3rem; }
+}
